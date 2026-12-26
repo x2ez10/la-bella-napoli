@@ -5,7 +5,7 @@ function setLang(l) {
   D.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t[e.dataset.i18n]; });
   D.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   root.lang = l;
-  try { localStorage.setItem('lang', l); } catch {}
+  try { localStorage.setItem('la-bella-napoli-lang', l); } catch {}
   status();
 }
 D.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -21,7 +21,7 @@ function status() {
 }
 
 let saved = 'en';
-try { saved = localStorage.getItem('lang') || 'en'; } catch {}
+try { saved = localStorage.getItem('la-bella-napoli-lang') || 'en'; } catch {}
 setLang(I18N[saved] ? saved : 'en');
 setInterval(status, 60000);
 
