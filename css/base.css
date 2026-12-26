@@ -1,0 +1,63 @@
+/* общая база: сетка, шапка, языки, появление блоков, нижняя панель на телефоне */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;overflow-wrap:break-word}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:10px 16px}
+
+.header{position:sticky;top:0;z-index:20;background:var(--head-bg);color:var(--head-ink)}
+.header__in{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--logo);font-size:25px;line-height:1;margin-right:auto;white-space:nowrap}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;font-weight:600;font-size:16px;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s ease-out}
+.lang{display:flex;gap:2px}
+.lang button{border:0;background:none;padding:10px 8px;min-width:38px;font-size:14px;font-weight:600;opacity:.62;cursor:pointer;border-radius:6px}
+.lang button[aria-pressed=true]{opacity:1;box-shadow:inset 0 -2px currentColor;border-radius:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:var(--r-btn);background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;transition:background-color .2s,color .2s,transform .16s ease-out;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn--sm{min-height:44px;padding:8px 20px;font-size:16px}
+.btn--ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.wrap>*,.stars figure{min-width:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:15px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.item h4{margin:0;font:700 18px/1.35 var(--body)}
+.item b{font-variant-numeric:tabular-nums;font-size:18px;line-height:1.35}
+.item p{grid-column:1;font-size:16px;line-height:1.5;color:var(--muted)}
+
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:11px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+.hours td{text-align:right}
+.hours .is-today th,.hours .is-today td{font-weight:800}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+.status:empty{display:none}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#c4473a}
+.status.is-open::before{background:#3aa35b}
+.map{border:0;width:100%;height:100%;min-height:380px;display:block}
+
+.callbar{display:none}
+@media (hover:hover){.nav a:hover{background-size:100% 2px}.lang button:hover{opacity:1}.btn:hover{background:var(--accent-2)}.btn--ghost:hover{background:var(--ink);color:var(--bg)}}
+
+.js .rv{opacity:0;transform:translateY(22px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1)}
+
+@media (max-width:860px){
+  body{font-size:16px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .wrap{width:calc(100% - 36px)}
+  .nav,.header .btn{display:none}
+  .header__in{min-height:62px;gap:10px}
+  .logo{font-size:21px}
+  .lang button{min-height:44px}
+  .callbar{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.3fr 1fr;background:var(--bar);color:var(--on-bar);padding-bottom:env(safe-area-inset-bottom)}
+  .callbar a{display:grid;place-items:center;min-height:64px;text-decoration:none;font-weight:700;font-size:15px}
+  .callbar a:nth-child(2){background:var(--accent);color:var(--on-accent)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
